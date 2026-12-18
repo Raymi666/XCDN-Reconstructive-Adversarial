@@ -1,0 +1,8 @@
+{
+  "kind": "Portable replay; not an original training lock",
+  "original_lock_sha256": "320027f3cbc88b66d6b5432ba6fa3455f48252ad411ad1492438435e2c3f29c6",
+  "inputs": {
+    "win_256_fft1.npz": "a1e62b204f9d3bd11209a42c8aa19de0b405d2190c359df4b957988d75bdf644"
+  },
+  "splits_sha256": "85c31e7e9b5fe8c3946c4b277fdc8e4330e6608c8d545badf93cf91c254077ea"
+}

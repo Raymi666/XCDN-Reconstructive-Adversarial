@@ -1,0 +1,6 @@
+{
+  "kind": "Portable replay; not an original training lock",
+  "original_lock_sha256": "41ffa14c50b67fdb2a106d06a2d8714d10e8b53c8398c5e3597ee44165593be8",
+  "models_sha256": "6af4a227e4bcd1496bf1bc02a32885807fbaf64e483fb6b032fd797c6fab2d55",
+  "training_sha256": "0b11f0eb6bf60f3526bdf105a2fe6bf28779496224c2cd5bd5382fc353904944"
+}

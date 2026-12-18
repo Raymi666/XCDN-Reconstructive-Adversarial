@@ -1,0 +1,173 @@
+{
+  "automatic_neural_ablations": false,
+  "automatic_sensitivity_sweeps": false,
+  "campaign": "XCDN_ED_R2_DIRECT_SPLIT_FILE_RPM",
+  "cnn": {
+    "decoder": "mirror_convtranspose",
+    "feature_channels": [
+      64,
+      32,
+      16
+    ],
+    "groupnorm_groups": 8,
+    "kernel": 5,
+    "padding": 2,
+    "skip_connections_to_decoder": false,
+    "stride": 2,
+    "tied_weights": false
+  },
+  "data_amendment": {
+    "architecture_losses_epochs_seeds_partitions_changed": false,
+    "cache_manifest": "cache_manifest.json",
+    "cache_manifest_sha256": "ef01286f58893d7415a74787dc6a737619bab9cda835eb43236d11580dcd9a7d",
+    "data_lock": "PROTOCOL_LOCK_R2_MAFAULDA.json",
+    "data_lock_sha256": "148f02bcd7daac6d0452bf9b09383a707a9887008a4506e35d4ad728a7ce7f17",
+    "scope": "MAFAULDA preprocessing only"
+  },
+  "effective_backbone": "cnn_ed",
+  "effective_batch_size": 32,
+  "effective_classes": 10,
+  "effective_dataset": "mafaulda",
+  "effective_display_name": "CNN-XCDN-ED-R2",
+  "effective_input_C_T": [
+    7,
+    1025
+  ],
+  "epochs": {
+    "joint_huang": 120,
+    "joint_mafaulda": 90,
+    "reconstruction": 10,
+    "refined": 10
+  },
+  "historical_campaigns_modified": false,
+  "huang": {
+    "cache_sha256": "a1e62b204f9d3bd11209a42c8aa19de0b405d2190c359df4b957988d75bdf644",
+    "classes": 3,
+    "folds": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "input_channels": 2,
+    "input_length": 256,
+    "rpm_mode": "verified_precomputed_trace"
+  },
+  "hyperparameter_search": false,
+  "latent": {
+    "activation_after_final_linear": "identity",
+    "branch_normalization": false,
+    "branch_projections": false,
+    "construction": "one_final_linear_then_direct_slice",
+    "context_dim": 8,
+    "diagnosis_dim": 8,
+    "total_dim": 16
+  },
+  "loss_weights": {
+    "adv_class": 1.5,
+    "adv_rpm": 2.0,
+    "attention_separation": 0.0,
+    "cls": 1.0,
+    "rec": 1.0,
+    "rpm": 0.5,
+    "xcov": 0.1
+  },
+  "mafaulda": {
+    "classes": 10,
+    "hop_samples": 2048,
+    "include_microphone": false,
+    "inherit_local_rpm_window_exclusions": false,
+    "input_channels": 7,
+    "input_length": 1025,
+    "mechanical_fs_hz": 10000,
+    "nominal_filename_used_for_input_or_target": false,
+    "outer_fold": 0,
+    "ppr": 1,
+    "ppr_physically_verified": false,
+    "raw_acceleration_columns_zero_based": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "raw_fs_hz": 50000,
+    "raw_tach_column_zero_based": 0,
+    "rpm_estimator": "R2_FILE_RPM_CYCLE_V1",
+    "rpm_mode": "one_representative_tachometer_estimate_per_file_broadcast",
+    "window_samples": 2048
+  },
+  "master_specification_sha256": "6c33e8e4e351c9ebd5844a7288725c80f133ca7f1ec06de33081601b5aa17792",
+  "models": [
+    "cnn_ed",
+    "transformer_ed"
+  ],
+  "optimizer": {
+    "amsgrad": false,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08,
+    "lr_joint": 0.0005,
+    "lr_reconstruction": 0.0005,
+    "lr_refined": 5e-05,
+    "name": "Adam",
+    "reset_at_stage_start": true,
+    "weight_decay": 0.0
+  },
+  "seeds": [
+    42,
+    52,
+    62
+  ],
+  "specification_precedence": [
+    "PROMPT_CODEX_XCDN_ED_R2.txt",
+    "protocol_r2.json",
+    "dataset-specific effective configuration",
+    "R2_FILE_RPM_CYCLE_V1 frozen data-only amendment"
+  ],
+  "status": "FROZEN",
+  "training": {
+    "augmentation": false,
+    "drop_last_evaluation": false,
+    "drop_last_train": true,
+    "early_stopping": false,
+    "gradient_clip_norm": 5.0,
+    "grl_gamma": 10.0,
+    "initial_batch": 32,
+    "memory_only_fallback_batches": [
+      16,
+      8
+    ],
+    "precision": "float32",
+    "primary_checkpoint": "joint_final",
+    "same_batch_for_models_within_dataset": true,
+    "scheduler": null,
+    "secondary_checkpoint": "refined_final",
+    "separation_warmup_fraction": 0.1,
+    "workers": 0
+  },
+  "transformer": {
+    "activation": "gelu",
+    "aggregation": "unweighted_mean_over_all_input_positions",
+    "batch_first": true,
+    "branch_pool_queries": false,
+    "causal_mask": false,
+    "d_model": 128,
+    "decoder_layers": 2,
+    "decoder_memory_source": "z_only",
+    "decoder_memory_tokens": 4,
+    "decoder_tgt": "learned_global_output_position_queries",
+    "dim_feedforward": 256,
+    "dropout": 0.1,
+    "encoder_H_bypass": false,
+    "encoder_layers": 2,
+    "nhead": 4,
+    "norm_first": true,
+    "num_tokens": "T",
+    "patching": false,
+    "teacher_forcing": false
+  }
+}
