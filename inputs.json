@@ -1,0 +1,14 @@
+{
+  "huang": {
+    "win_256_fft1.npz": "a1e62b204f9d3bd11209a42c8aa19de0b405d2190c359df4b957988d75bdf644"
+  },
+  "mafaulda": {
+    "X.npy": "626b1991b7e9bc699ba82d3fb6c3e158dea8cb59c749a3aebc70be84250e430c",
+    "condition_ids.npy": "262e71555ff2e83cac458735b7b40878070a01de3fd6b95aad1eb9f41c3621df",
+    "rpm.npy": "e771f35f471856e5a1954563bb51802f251a5714f4a3102718f2fa4cedd54c95",
+    "sample_ids.npy": "68968fc5a2dfc7c8118ae8150bd7bb2bad2a94113a3e04b681e99bea116d9ee0",
+    "source_ids.npy": "cb4895c86367b323b3b6b81b936c2f5ceab4a37101520d266c67aee95b10fee6",
+    "window_start.npy": "ffbcc555a9bf94aa5802bc8b9de80c15863edfa373e66e1de7015003e2af273a",
+    "y.npy": "0c5c7a1d15e9790b83b566612cc00149ed70c07a87b98295e0b697f8e1fe06cf"
+  }
+}

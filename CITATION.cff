@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "Please cite this software and the associated research when using ED-R2."
+title: "XCDN: Reconstructive adversarial diagnosis under variable operating conditions"
+type: software
+authors:
+  - family-names: "Vásquez"
+    given-names: "Raymi"
+repository-code: "https://github.com/Raymi666/XCDN-Reconstructive-Adversarial"
+preferred-citation:
+  type: manuscript
+  title: "Cause-context disentanglement: A reconstructive adversarial model for vibration-based fault diagnosis under variable operating conditions"
+  authors:
+    - family-names: "Vásquez"
+      given-names: "Raymi"
+    - family-names: "Meruane"
+      given-names: "Viviana"
+    - family-names: "López"
+      given-names: "Enrique"

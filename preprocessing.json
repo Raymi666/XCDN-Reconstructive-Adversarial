@@ -1,0 +1,321 @@
+{
+  "A": {
+    "class_counts": [
+      1950,
+      2730,
+      2340
+    ],
+    "class_weights_N_over_Knk": [
+      1.2000000476837158,
+      0.8571428656578064,
+      1.0
+    ],
+    "feature_mean": [
+      0.1901470273733139,
+      1138.59912109375
+    ],
+    "feature_std": [
+      0.4219176471233368,
+      210.28494262695312
+    ],
+    "fit_partition": "optimization",
+    "partitions": {
+      "optimization": 7020,
+      "test": 3510,
+      "validation": 3510
+    },
+    "rpm_bin_assignment": "searchsorted(edges,u,side=right)",
+    "rpm_bin_counts": [
+      1755,
+      1755,
+      1755,
+      1755
+    ],
+    "rpm_bin_edges_physical": [
+      983.7734222412109,
+      1135.7608032226562,
+      1299.0388793945312
+    ],
+    "rpm_bin_edges_standardized": [
+      -0.7392564319434853,
+      -0.01355239341103142,
+      0.7660620621877845
+    ],
+    "rpm_bin_quantile_method": "linear",
+    "rpm_bin_weights_N_over_4mb": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "rpm_mean": 1138.5991404389383,
+    "rpm_std": 209.4343877275369,
+    "source_counts": {
+      "optimization": 18,
+      "test": 9,
+      "validation": 9
+    },
+    "test_values_clipped": false,
+    "zero_variance_channels": []
+  },
+  "B": {
+    "class_counts": [
+      1950,
+      2730,
+      2340
+    ],
+    "class_weights_N_over_Knk": [
+      1.2000000476837158,
+      0.8571428656578064,
+      1.0
+    ],
+    "feature_mean": [
+      0.19757533073425293,
+      1180.3463134765625
+    ],
+    "feature_std": [
+      0.4403133988380432,
+      201.33702087402344
+    ],
+    "fit_partition": "optimization",
+    "partitions": {
+      "optimization": 7020,
+      "test": 3510,
+      "validation": 3510
+    },
+    "rpm_bin_assignment": "searchsorted(edges,u,side=right)",
+    "rpm_bin_counts": [
+      1755,
+      1755,
+      1755,
+      1755
+    ],
+    "rpm_bin_edges_physical": [
+      1019.9446868896484,
+      1168.201171875,
+      1330.711669921875
+    ],
+    "rpm_bin_edges_standardized": [
+      -0.8003733074184326,
+      -0.06060175559092565,
+      0.7502945997373159
+    ],
+    "rpm_bin_quantile_method": "linear",
+    "rpm_bin_weights_N_over_4mb": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "rpm_mean": 1180.3462770032747,
+    "rpm_std": 200.40847018123864,
+    "source_counts": {
+      "optimization": 18,
+      "test": 9,
+      "validation": 9
+    },
+    "test_values_clipped": false,
+    "zero_variance_channels": []
+  },
+  "C": {
+    "class_counts": [
+      1950,
+      2730,
+      2340
+    ],
+    "class_weights_N_over_Knk": [
+      1.2000000476837158,
+      0.8571428656578064,
+      1.0
+    ],
+    "feature_mean": [
+      0.1972905695438385,
+      1163.7496337890625
+    ],
+    "feature_std": [
+      0.4473819136619568,
+      227.669189453125
+    ],
+    "fit_partition": "optimization",
+    "partitions": {
+      "optimization": 7020,
+      "test": 3510,
+      "validation": 3510
+    },
+    "rpm_bin_assignment": "searchsorted(edges,u,side=right)",
+    "rpm_bin_counts": [
+      1755,
+      1755,
+      1755,
+      1755
+    ],
+    "rpm_bin_edges_physical": [
+      988.0237121582031,
+      1150.25634765625,
+      1342.5834045410156
+    ],
+    "rpm_bin_edges_standardized": [
+      -0.7746036770192493,
+      -0.05947889935636008,
+      0.7883027037165413
+    ],
+    "rpm_bin_quantile_method": "linear",
+    "rpm_bin_weights_N_over_4mb": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "rpm_mean": 1163.7496832258003,
+    "rpm_std": 226.85920075128982,
+    "source_counts": {
+      "optimization": 18,
+      "test": 9,
+      "validation": 9
+    },
+    "test_values_clipped": false,
+    "zero_variance_channels": []
+  },
+  "D": {
+    "class_counts": [
+      1950,
+      2730,
+      2340
+    ],
+    "class_weights_N_over_Knk": [
+      1.2000000476837158,
+      0.8571428656578064,
+      1.0
+    ],
+    "feature_mean": [
+      0.196809783577919,
+      1177.800537109375
+    ],
+    "feature_std": [
+      0.44452202320098877,
+      227.5892333984375
+    ],
+    "fit_partition": "optimization",
+    "partitions": {
+      "optimization": 7020,
+      "test": 3510,
+      "validation": 3510
+    },
+    "rpm_bin_assignment": "searchsorted(edges,u,side=right)",
+    "rpm_bin_counts": [
+      1755,
+      1755,
+      1755,
+      1755
+    ],
+    "rpm_bin_edges_physical": [
+      1000.9999237060547,
+      1187.181884765625,
+      1352.0671691894531
+    ],
+    "rpm_bin_edges_standardized": [
+      -0.7796769973265059,
+      0.04137102533416516,
+      0.76850235412445
+    ],
+    "rpm_bin_quantile_method": "linear",
+    "rpm_bin_weights_N_over_4mb": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "rpm_mean": 1177.8005350574808,
+    "rpm_std": 226.76135368578434,
+    "source_counts": {
+      "optimization": 18,
+      "test": 9,
+      "validation": 9
+    },
+    "test_values_clipped": false,
+    "zero_variance_channels": []
+  },
+  "outer-group-fold-0": {
+    "class_counts": [
+      1848,
+      2352,
+      2736,
+      2352,
+      2568,
+      2352,
+      4704,
+      2616,
+      4152,
+      648
+    ],
+    "class_weights_N_over_Knk": [
+      1.4246753454208374,
+      1.1193877458572388,
+      0.9622806906700134,
+      1.1193877458572388,
+      1.0252336263656616,
+      1.1193877458572388,
+      0.5596938729286194,
+      1.0064220428466797,
+      0.6341040730476379,
+      4.062963008880615
+    ],
+    "feature_mean": [
+      2.265233039855957,
+      2.0530917644500732,
+      2.060943841934204,
+      1.18461012840271,
+      0.6366691589355469,
+      1.8889975547790527,
+      2156.7900390625
+    ],
+    "feature_std": [
+      1.0913363695144653,
+      1.1413421630859375,
+      1.1467640399932861,
+      1.0974295139312744,
+      0.7609780430793762,
+      1.1546374559402466,
+      827.1107788085938
+    ],
+    "fit_partition": "optimization",
+    "partitions": {
+      "optimization": 26328,
+      "test": 11712,
+      "validation": 8784
+    },
+    "rpm_bin_assignment": "searchsorted(edges,u,side=right)",
+    "rpm_bin_counts": [
+      6576,
+      6576,
+      6576,
+      6600
+    ],
+    "rpm_bin_edges_physical": [
+      1432.681884765625,
+      2149.953857421875,
+      2858.13525390625
+    ],
+    "rpm_bin_edges_standardized": [
+      -0.8754669598206866,
+      -0.008265115862940344,
+      0.8479459676588528
+    ],
+    "rpm_bin_quantile_method": "linear",
+    "rpm_bin_weights_N_over_4mb": [
+      1.0009124279022217,
+      1.0009124279022217,
+      1.0009124279022217,
+      0.9972727298736572
+    ],
+    "rpm_mean": 2156.7900236507057,
+    "rpm_std": 827.1107558798025,
+    "source_counts": {
+      "optimization": 1097,
+      "test": 488,
+      "validation": 366
+    },
+    "test_values_clipped": false,
+    "zero_variance_channels": []
+  }
+}

@@ -1,0 +1,14 @@
+dataset,class_id,class_name
+huang,0,Healthy
+huang,1,Inner Race Fault
+huang,2,Outer Race Fault
+mafaulda,0,Bearing Overhang - Ball Fault
+mafaulda,1,Bearing Overhang - Cage Fault
+mafaulda,2,Bearing Overhang - Outer Race Fault
+mafaulda,3,Bearing Underhang - Ball Fault
+mafaulda,4,Bearing Underhang - Cage Fault
+mafaulda,5,Bearing Underhang - Outer Race Fault
+mafaulda,6,Imbalance
+mafaulda,7,Misalignment H
+mafaulda,8,Misalignment V
+mafaulda,9,Normal
