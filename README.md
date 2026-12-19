@@ -145,4 +145,4 @@ The model and training modules are byte-identical to the ED-R2 archive. Local pa
 
 **Numerical reproducibility.** All archived test head predictions were checked on the saved representations. In the original macOS arm64 conda environment (Python 3.10.19, NumPy 1.26.4, SciPy 1.15.2, scikit-learn 1.7.2, OpenBLAS 0.3.30) all probe metrics matched when refitted on the original codes. A separate pip environment with the same Python package versions produced differences up to 0.342 percentage points in ordinary accuracy for the Ottawa Transformer speed-bin probe. This is a post hoc fit, not a change to the archived fault predictions. Use the frozen measurements for the exact reported aggregates.
 
-Private research snapshot. No redistribution license is granted in this version.
+No redistribution license is granted in this version.
