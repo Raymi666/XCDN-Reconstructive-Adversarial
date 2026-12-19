@@ -1,5 +1,6 @@
 """Portable reader for the exact processed inputs of the ED-R2 experiments."""
 import os
+import warnings
 from pathlib import Path
 
 import numpy as np
@@ -8,7 +9,12 @@ from .common import CAMPAIGN_ROOT, WORKSPACE_ROOT, read_csv, read_json, sha256_f
 from .partitions import DatasetBundle, WindowDataset, make_loader, prepare_fold
 
 
-def verify_inputs(dataset: str, folder: Path) -> None:
+# The macOS arm64 pip FFT differs at just one optimization-set coefficient.
+# This is the hash of the full, unmodified array from that build of NumPy.
+MAFAULDA_PIP_X = "77658add1c582a4d4772b6b51be6a3e92856661b5f3453e6f54d2f78eef6e122"
+
+
+def verify_inputs(dataset: str, folder: Path, *, strict=False) -> None:
     lock = read_json(CAMPAIGN_ROOT / f"PROTOCOL_LOCK_R2_{dataset.upper()}.json")
     for name, digest in lock["inputs"].items():
         file = folder / name
@@ -18,7 +24,14 @@ def verify_inputs(dataset: str, folder: Path) -> None:
         if dataset == "huang" and name == "win_256_fft1.npz":
             # Same four numerical arrays, without unused timestamps or pickled metadata.
             accepted.add("938e709e8bea057e953804da27b87f10051e117b4600ca7c9b93dabebb469171")
-        if sha256_file(file) not in accepted:
+        actual = sha256_file(file)
+        if dataset == "mafaulda" and name == "X.npy" and actual == MAFAULDA_PIP_X:
+            if strict:
+                raise ValueError("Strict mode: MAFAULDA pip FFT variant, not byte-identical to ED-R2")
+            warnings.warn("Verified MAFAULDA FFT variant: one optimization coefficient differs "
+                          "by one float32 step. No validation or test inputs differ.", RuntimeWarning)
+            continue
+        if actual not in accepted:
             raise ValueError(f"Unexpected processed input: {name}")
 
 
