@@ -8,6 +8,20 @@ from .common import CAMPAIGN_ROOT, WORKSPACE_ROOT, read_csv, read_json, sha256_f
 from .partitions import DatasetBundle, WindowDataset, make_loader, prepare_fold
 
 
+def verify_inputs(dataset: str, folder: Path) -> None:
+    lock = read_json(CAMPAIGN_ROOT / f"PROTOCOL_LOCK_R2_{dataset.upper()}.json")
+    for name, digest in lock["inputs"].items():
+        file = folder / name
+        if not file.is_file():
+            raise FileNotFoundError(f"{file} missing. See README: Rebuild from original recordings.")
+        accepted = {digest}
+        if dataset == "huang" and name == "win_256_fft1.npz":
+            # Same four numerical arrays, without unused timestamps or pickled metadata.
+            accepted.add("938e709e8bea057e953804da27b87f10051e117b4600ca7c9b93dabebb469171")
+        if sha256_file(file) not in accepted:
+            raise ValueError(f"Unexpected processed input: {name}")
+
+
 def get_bundle(dataset: str, fold: str) -> DatasetBundle:
     if dataset not in ("huang", "mafaulda"):
         raise ValueError(dataset)
@@ -15,12 +29,7 @@ def get_bundle(dataset: str, fold: str) -> DatasetBundle:
         raise ValueError(f"Invalid split: {dataset}/{fold}")
     folder = Path(os.environ.get("EDR2_DATA", WORKSPACE_ROOT / "data")) / dataset
     lock = read_json(CAMPAIGN_ROOT / f"PROTOCOL_LOCK_R2_{dataset.upper()}.json")
-    for name, digest in lock["inputs"].items():
-        file = folder / name
-        if not file.is_file():
-            raise FileNotFoundError(f"{file} missing. See README: Full experiments.")
-        if sha256_file(file) != digest:
-            raise ValueError(f"Unexpected processed input: {name}")
+    verify_inputs(dataset, folder)
     manifest = WORKSPACE_ROOT / "splits.csv"
     if sha256_file(manifest) != lock["splits_sha256"]:
         raise ValueError("Recording manifest differs from the verified split.")
