@@ -64,9 +64,32 @@ python explain.py
 
 This repeats DeepSHAP on the frozen **heads**, not raw signals. The four joint runs use seed 42, Ottawa A or the fixed MAFAULDA split, and both backbones. The original class-balanced, recording-aware selection (seed 777) uses 63 / 60 optimization windows as background and 48 / 160 held-out windows for explanation, respectively. The script checks diagnostic logits, standardized speed and physical RPM contributions against `explanations.npz`. Coordinates are specific to each trained representation.
 
+## Rebuild from original recordings
+
+Use the original files **without editing or resaving them**. An existing local copy works; no second download is necessary. The repository does not redistribute the raw datasets.
+
+1. **Ottawa**: Huang and Baddour, [Mendeley Data, version 1](https://data.mendeley.com/datasets/v43hmbwxpm/1), DOI 10.17632/v43hmbwxpm.1. Use the ZIP or the folder containing 36 MAT files.
+2. **MAFAULDA**: [SMT, COPPE/Poli/UFRJ, Machinery Fault Database](https://www02.smt.ufrj.br/~offshore/mfs/page_01.html). Select **All Data → Zip File** (about 13 GB) or use the extracted directory with 1,951 CSV files. Preserve the six category subtrees. Make sure cloud-backed files are available offline.
+
+After installing the base requirements, replace the example paths below. You can run either dataset independently.
+
+```bash
+python -m unittest -v test_prepare
+python prepare.py ottawa "/path/to/Ottawa"
+python replay.py ottawa --stage both
+python prepare.py mafaulda "/path/to/full.zip"
+python replay.py mafaulda --stage both
+```
+
+For example, `python prepare.py mafaulda "/path/to/full"` reads the uncompressed folder. `prepare.py` reads each recording directly, checks the original file hash, reconstructs its descriptors and checks their exact SHA-256 against the archived run inputs. The speed values are calculated from the measured channels, never the filenames. Outputs require about 1.4 GB in addition to the original files. Default: two worker processes; lower to `--workers 1` if memory is limited.
+
+Only verified outputs are promoted to the dataset directory. An interrupted build can resume by repeating the same command; completed blocks are rechecked. An existing complete cache is verified and reused. For a **fresh** run, set `EDR2_DATA` to a new empty directory before both commands. Do not run two builds of the same dataset in the same destination. If verification fails, check versions, source integrity and floating-point conventions rather than editing the reference hashes.
+
+`replay.py` runs the saved encoder and diagnostic and RPM heads on all held-out windows. It checks the **ordered** recording IDs, sample IDs, labels and predicted classes against their joint digest, then compares macro F1, accuracy and contextual R² (absolute R² tolerance 5e-6). With `--stage both`, the expected counts are 168,480 for Ottawa and 140,544 for MAFAULDA across runs and states. These are repeated evaluations, not independent measurements. Omit the option to run the primary joint state only. This step does not refit probes, run reconstructive controls or train the network.
+
 ## Full experiments
 
-The original recordings and complete processed datasets are not distributed here. Request the processed ED-R2 inputs from the corresponding author. `inputs.json` gives the required filenames and SHA-256 hashes. Do not substitute other descriptors with matching dimensions. The loader checks the inputs and applies `splits.csv` by recording.
+Use the reconstructed inputs above or the original ED-R2 caches from the corresponding author. `inputs.json` records the original cache hashes. The regenerated Ottawa NPZ contains the same four arrays used by the model, without unused timestamps or pickled label metadata. Its separate checksum is accepted by `edr2/data.py`. The loader applies `splits.csv` by recording.
 
 ```text
 data/
@@ -101,10 +124,11 @@ Evaluation computes all partitions, reconstruction controls and post hoc probes 
 | `edr2/config_effective_*.json` | Four configuration snapshots. MAFAULDA uses the cycle-RPM training amendment. These document the original settings; they are not a hyperparameter editor. |
 | `checkpoints.csv` | Maps run and state to archive member, original weight checksum, training source and original protocol/configuration digests. |
 | `results.csv`, `reported.csv` | Unrounded measurements per state and transcribed manuscript table cells. |
+| `recordings.csv`, `test_predictions.csv` | File and descriptor checksums by recording; ordered prediction checksums by run and state. |
 | `preprocessing.json`, `classes.csv`, `splits.csv` | Training-only normalization, labels, recording partitions. |
 | `examples.npz`, `reference.json` | One standardized test window per class per split and the corresponding archived outputs. |
 
-The model and training modules are byte-identical to the ED-R2 archive. Local paths have been removed from configuration snapshots. The portable locks identify the original hashes but are not the original machine-specific files. The repository starts at verified descriptors, not raw-signal regeneration.
+The model and training modules are byte-identical to the ED-R2 archive. Local paths have been removed from configuration snapshots. The portable locks identify the original hashes but are not the original machine-specific files. For MAFAULDA, the 5:1 polyphase filter uses the same 101 Kaiser taps as the original SciPy call. Explicit, separate multiply and add operations avoid compiler-dependent fused rounding. The original tachometer detector and cycle estimator are preserved.
 
 **Numerical reproducibility.** All archived test head predictions were checked on the saved representations. In the original macOS arm64 conda environment (Python 3.10.19, NumPy 1.26.4, SciPy 1.15.2, scikit-learn 1.7.2, OpenBLAS 0.3.30) all probe metrics matched when refitted on the original codes. A separate pip environment with the same Python package versions produced differences up to 0.342 percentage points in ordinary accuracy for the Ottawa Transformer speed-bin probe. This is a post hoc fit, not a change to the archived fault predictions. Use the frozen measurements for the exact reported aggregates.
 
