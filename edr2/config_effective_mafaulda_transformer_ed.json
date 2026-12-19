@@ -123,7 +123,7 @@
     62
   ],
   "specification_precedence": [
-    "PROMPT_CODEX_XCDN_ED_R2.txt",
+    "XCDN-ED R2 experiment specification (external document)",
     "protocol_r2.json",
     "dataset-specific effective configuration",
     "R2_FILE_RPM_CYCLE_V1 frozen data-only amendment"
