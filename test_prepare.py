@@ -2,13 +2,14 @@
 import io
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 from zipfile import ZipFile
 
 import numpy as np
 from scipy.io import savemat
 
-from edr2.data import verify_inputs
+from edr2.data import MAFAULDA_PIP_X, verify_inputs
 from edr2.tachometer import detect_tachometer_events
 from edr2.cycle_rpm import CycleRPMConfig, estimate_cycle_rpm
 from prepare import convert, locate, manifest, mechanical_inputs, ottawa
@@ -51,6 +52,25 @@ class TestInputs(unittest.TestCase):
             (Path(tmp) / "win_256_fft1.npz").write_bytes(b"not the study input")
             with self.assertRaisesRegex(ValueError, "Unexpected processed"):
                 verify_inputs("huang", Path(tmp))
+
+    def test_mafaulda_variant_is_explicit_and_optional(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            (folder / "X.npy").touch()
+            lock = {"inputs": {"X.npy": "study"}}
+            with patch("edr2.data.read_json", return_value=lock), patch("edr2.data.sha256_file") as sha:
+                sha.return_value = "study"
+                verify_inputs("mafaulda", folder, strict=True)
+                sha.return_value = MAFAULDA_PIP_X
+                with self.assertWarnsRegex(RuntimeWarning, "one optimization"):
+                    verify_inputs("mafaulda", folder)
+                with self.assertRaisesRegex(ValueError, "Strict mode"):
+                    verify_inputs("mafaulda", folder, strict=True)
+                sha.return_value = "unknown"
+                with self.assertRaisesRegex(ValueError, "Unexpected processed"):
+                    verify_inputs("mafaulda", folder)
+                with self.assertRaisesRegex(ValueError, "Unexpected processed"):
+                    verify_inputs("huang", folder)
 
     def test_ottawa_encoder(self):
         # 200 kHz, 10 samples per pulse and 1024 pulses per revolution.

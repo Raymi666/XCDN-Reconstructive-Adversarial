@@ -115,6 +115,16 @@ def archive_for_worker(path):
     return ZipFile(path)
 
 
+def matches_descriptor(row, block, *, strict=False):
+    digest = hashlib.sha256(block.tobytes()).hexdigest()
+    if digest == row["descriptor_sha256"]:
+        return True
+    # Independently checked NumPy FFT build variation; no sample is altered.
+    return (not strict and row["dataset"] == "mafaulda" and
+            row["relative_path"] == "overhang/cage_fault/0g/14.9504.csv" and
+            digest == "49932845f20677d2fc712f4b8458d1c9530dcfed8eede700c8321cf763529c55")
+
+
 def convert(task):
     archive_path, member, row = task
     stream = archive_for_worker(archive_path).open(member) if archive_path else Path(member).open("rb")
@@ -126,15 +136,15 @@ def convert(task):
         x = ottawa(raw) if row["dataset"] == "huang" else mafaulda(raw)
     except Exception as error:
         raise ValueError(f"{member}: {error}") from error
-    if hashlib.sha256(x.tobytes()).hexdigest() != row["descriptor_sha256"]:
+    if not matches_descriptor(row, x):
         raise ValueError(f"Descriptors differ from ED-R2: {member}. Check the pinned environment.")
     return x
 
 
-def build(source, dataset, dest, workers):
+def build(source, dataset, dest, workers, *, strict=False):
     target = dest / dataset
     if target.exists():
-        verify_inputs(dataset, target)
+        verify_inputs(dataset, target, strict=strict)
         print(f"Existing verified inputs: {target}. Use a new --output directory for a fresh build.")
         return
     rows = manifest(dataset)
@@ -151,7 +161,7 @@ def build(source, dataset, dest, workers):
         raise ValueError("Unexpected staging array. Use an empty output directory.")
     # An interrupted run can reuse only complete blocks with the reference hash.
     pending = [i for i, r in enumerate(rows)
-               if hashlib.sha256(x[i*block:(i+1)*block].tobytes()).hexdigest() != r["descriptor_sha256"]]
+               if not matches_descriptor(r, x[i*block:(i+1)*block], strict=strict)]
     done = len(rows) - len(pending)
     print(f"{dataset}: {done} verified previously; processing {len(pending)} recordings", flush=True)
     with ProcessPoolExecutor(max_workers=workers) as pool:
@@ -170,7 +180,7 @@ def build(source, dataset, dest, workers):
         np.savez(partial / "win_256_fft1.npz", X=x, Y_cause=repeat("label"),
                  Y_dom=x[:, :, 1].mean(1), dataset_ids=repeat("source_id", np.int32))
         del x
-        verify_inputs(dataset, partial)
+        verify_inputs(dataset, partial, strict=strict)
         temp.unlink()
     else:
         np.save(partial / "rpm.npy", x[:, 6, 0])
@@ -179,7 +189,7 @@ def build(source, dataset, dest, workers):
             np.save(partial / (key + ".npy"), repeat(field))
         np.save(partial / "sample_ids.npy", np.arange(shape[0], dtype=np.int64))
         np.save(partial / "window_start.npy", np.tile(np.arange(block, dtype=np.int64) * 2048, len(rows)))
-        verify_inputs(dataset, partial)
+        verify_inputs(dataset, partial, strict=strict)
     partial.rename(target)
     print(f"PASS: verified inputs saved to {target}")
 
@@ -190,7 +200,10 @@ if __name__ == "__main__":
     parser.add_argument("source", type=Path, help="Original ZIP or extracted directory")
     parser.add_argument("--output", type=Path, default=Path(os.environ.get("EDR2_DATA", ROOT / "data")))
     parser.add_argument("--workers", type=int, default=2)
+    parser.add_argument("--strict", action="store_true",
+                        help="Reject the documented one-coefficient MAFAULDA FFT variant")
     args = parser.parse_args()
     if args.workers < 1:
         parser.error("--workers must be positive")
-    build(args.source, "huang" if args.dataset == "ottawa" else "mafaulda", args.output, args.workers)
+    build(args.source, "huang" if args.dataset == "ottawa" else "mafaulda", args.output, args.workers,
+          strict=args.strict)

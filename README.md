@@ -81,11 +81,24 @@ python prepare.py mafaulda "/path/to/full.zip"
 python replay.py mafaulda --stage both
 ```
 
-For example, `python prepare.py mafaulda "/path/to/full"` reads the uncompressed folder. `prepare.py` reads each recording directly, checks the original file hash, reconstructs its descriptors and checks their exact SHA-256 against the archived run inputs. The speed values are calculated from the measured channels, never the filenames. Outputs require about 1.4 GB in addition to the original files. Default: two worker processes; lower to `--workers 1` if memory is limited.
+For example, `python prepare.py mafaulda "/path/to/full"` reads the uncompressed folder. `prepare.py` reads each recording directly, checks the original file hash, reconstructs its descriptors and checks each descriptor block and the assembled inputs by SHA-256. The speed values are calculated from the measured channels, never the filenames. Outputs require about 1.4 GB in addition to the original files. Default: two worker processes; lower to `--workers 1` if memory is limited.
+
+**MAFAULDA precision.** Add `--strict` to the preparation command to require the original seven file hashes. On macOS arm64, the original conda build and the pip wheel of NumPy 1.26.4 give identical resampled acceleration but slightly different FFT rounding. The pip result differs in one of 335,962,200 float32 input values: optimization recording `overhang/cage_fault/0g/14.9504.csv`, zero-based window 18, channel 4, bin 916, absolute difference 4.657e-10 (one float32 step). Validation and test inputs are identical. Default mode also recognizes this specific block and full-array checksum with a warning. It does not edit the output or accept arbitrary differences. Other builds may fail verification. Switch to a new output folder when comparing environments.
 
 Only verified outputs are promoted to the dataset directory. An interrupted build can resume by repeating the same command; completed blocks are rechecked. An existing complete cache is verified and reused. For a **fresh** run, set `EDR2_DATA` to a new empty directory before both commands. Do not run two builds of the same dataset in the same destination. If verification fails, check versions, source integrity and floating-point conventions rather than editing the reference hashes.
 
 `replay.py` runs the saved encoder and diagnostic and RPM heads on all held-out windows. It checks the **ordered** recording IDs, sample IDs, labels and predicted classes against their joint digest, then compares macro F1, accuracy and contextual R² (absolute R² tolerance 5e-6). With `--stage both`, the expected counts are 168,480 for Ottawa and 140,544 for MAFAULDA across runs and states. These are repeated evaluations, not independent measurements. Omit the option to run the primary joint state only. This step does not refit probes, run reconstructive controls or train the network.
+
+For the original numerical environment on Apple Silicon, the study used these conda-forge builds (`osx-arm64`). Use a separate environment from the pip-only example above:
+
+```bash
+conda create -n edr2-ref --override-channels -c conda-forge python=3.10.19=hcd7f573_3_cpython numpy=1.26.4=py310hd45542a_0 scipy=1.15.2=py310h32ab4ed_0 scikit-learn=1.7.2=py310h660f142_0 libopenblas=0.3.30=openmp_ha158390_4 pip
+conda activate edr2-ref
+python -m pip install torch==2.10.0
+python prepare.py mafaulda "/path/to/full.zip" --output data-strict --strict
+```
+
+Set `EDR2_DATA` to the absolute path of `data-strict` before running `replay.py` on this build. These package identifiers describe the tested installation; availability of the historical packages depends on the platform and channels.
 
 ## Full experiments
 
